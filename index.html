@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Medicina Holística</title>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    :root {
+      --sage: #9CAF88;
+      --sand: #F4EFEA;
+      --earth: #5E4B43;
+      --soft: #ffffff;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--sand);
+      color: var(--earth);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      width: 100%;
+      background: rgba(244, 239, 234, 0.95);
+      backdrop-filter: blur(8px);
+      padding: 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      z-index: 1000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--earth);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--sage);
+    }
+
+    /* SECTIONS */
+    section {
+      min-height: 100vh;
+      padding: 6rem 1.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(94, 75, 67, 0.4), rgba(94, 75, 67, 0.4)),
+        url("https://images.unsplash.com/photo-1506126613408-eca07ce68773") center/cover;
+      color: white;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+    }
+
+    .hero div {
+      animation: fadeIn 1.2s ease-out;
+    }
+
+    .hero p {
+      margin-top: 1rem;
+      max-width: 500px;
+      margin-inline: auto;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 2rem;
+      padding: 0.9rem 1.8rem;
+      background: var(--sage);
+      color: white;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 6px 20px rgba(156, 175, 136, 0.4);
+    }
+
+    /* ABOUT */
+    .about {
+      max-width: 700px;
+    }
+
+    .about h2 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 1rem;
+    }
+
+    /* SERVICES */
+    .services {
+      display: grid;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: var(--soft);
+      padding: 2rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .card h3 {
+      margin-bottom: 1rem;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* CONTACT */
+    .contact {
+      background: white;
+    }
+
+    .whatsapp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      width: 55px;
+      height: 55px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 999;
+    }
+
+    .whatsapp svg {
+      width: 26px;
+      fill: white;
+    }
+
+    @media(min-width:768px) {
+      .services {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .form-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    /* SCHEDULE */
+    .schedule {
+      background: var(--sand);
+    }
+
+    .schedule .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: white;
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .schedule h2 {
+      font-family: 'Playfair Display', serif;
+      margin-bottom: 0.5rem;
+    }
+
+    .schedule p {
+      margin-bottom: 2rem;
+      color: var(--earth);
+      opacity: 0.8;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      text-align: left;
+    }
+
+    .form-row {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      color: var(--earth);
+      background: #fafafa;
+      transition: 0.3s;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--sage);
+      background: white;
+      box-shadow: 0 0 0 4px rgba(156, 175, 136, 0.15);
+      transform: translateY(-2px);
+    }
+
+    .schedule button {
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#sobre">Sobre mí</a>
+    <a href="#servicios">Terapias</a>
+    <a href="#turnos">Turnos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+
+  <section id="inicio" class="hero">
+    <div>
+      <h1>Sanar es volver a tu equilibrio natural</h1>
+      <p>Acompaño procesos de bienestar integral combinando cuerpo, mente y energía.</p>
+      <a href="https://wa.me/5491123456789" class="btn" target="_blank">Agendar sesión</a>
+    </div>
+  </section>
+
+  <section id="sobre">
+    <div class="about">
+      <h2>Sobre mí</h2>
+      <p>
+        Soy terapeuta holística y acompaño procesos de transformación personal desde una mirada integral.
+        Trabajo con técnicas energéticas y naturales que ayudan a reconectar con el equilibrio interior.
+      </p>
+    </div>
+  </section>
+
+  <section id="servicios">
+    <div>
+      <h2>Terapias</h2>
+      <div class="services">
+        <div class="card">
+          <h3>Reiki</h3>
+          <p>Armonización energética para reducir el estrés y restaurar el equilibrio.</p>
+        </div>
+        <div class="card">
+          <h3>Biodecodificación</h3>
+          <p>Exploración emocional para comprender el origen profundo de síntomas físicos.</p>
+        </div>
+        <div class="card">
+          <h3>Sesiones integrales</h3>
+          <p>Espacios personalizados combinando distintas técnicas según tu necesidad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="turnos" class="schedule">
+    <div class="container">
+      <h2>Turnos</h2>
+      <p>Seleccioná el servicio, fecha y hora de tu preferencia.</p>
+
+      <form id="bookingForm" onsubmit="sendToWhatsApp(event)">
+        <div class="form-group">
+          <label for="name">Nombre completo</label>
+          <input type="text" id="name" required placeholder="Tu nombre">
+        </div>
+
+        <div class="form-group">
+          <label for="service">Servicio</label>
+          <select id="service" required>
+            <option value="">Seleccioná un servicio</option>
+            <option value="Reiki">Reiki</option>
+            <option value="Biodecodificación">Biodecodificación</option>
+            <option value="Sesión Integral">Sesión Integral</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="date">Fecha</label>
+            <input type="date" id="date" required>
+          </div>
+          <div class="form-group">
+            <label for="time">Hora preferida</label>
+            <select id="time" required>
+              <option value="">Seleccioná una hora</option>
+              <option value="09:00">09:00</option>
+              <option value="10:00">10:00</option>
+              <option value="11:00">11:00</option>
+              <option value="14:00">14:00</option>
+              <option value="15:00">15:00</option>
+              <option value="16:00">16:00</option>
+              <option value="17:00">17:00</option>
+              <option value="18:00">18:00</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Solicitar Turno</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contacto" class="contact">
+    <div>
+      <h2>Comenzá tu proceso</h2>
+      <p>Escribime para coordinar tu primera sesión o recibir más información.</p>
+      <a href="https://www.instagram.com/" class="btn" target="_blank">Instagram</a>
+    </div>
+  </section>
+
+  <a href="https://wa.me/5491123456789" class="whatsapp" target="_blank">
+    <svg viewBox="0 0 32 32">
+      <path
+        d="M16 .396C7.164.396 0 7.56 0 16.396c0 2.89.756 5.71 2.192 8.194L.05 32l7.61-2.095a15.94 15.94 0 0 0 8.34 2.3h.006c8.836 0 16-7.164 16-16S24.84.396 16 .396z" />
+    </svg>
+  </a>
+
+  <script>
+    function sendToWhatsApp(event) {
+      event.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const service = document.getElementById('service').value;
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+
+      const phoneNumber = "5491123456789"; // Replace with actual number
+
+      const message = `Hola, mi nombre es ${name}. Me gustaría agendar un turno para ${service} el día ${date} a las ${time}.`;
+
+      const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+
+</body>
+
+</html>
